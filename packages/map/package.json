@@ -1,0 +1,11 @@
+{
+  "name": "@tanvion/map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Map provider abstraction (Leaflet/OSM + Google Maps) and GIS utilities",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@tanvion/types": "0.1.0"
+  }
+}

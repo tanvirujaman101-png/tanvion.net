@@ -1,0 +1,12 @@
+{
+  "name": "@tanvion/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — API client SDK for web/mobile (Axios-based, typed)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@tanvion/types": "0.1.0",
+    "axios": "^1.7.2"
+  }
+}

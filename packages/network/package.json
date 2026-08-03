@@ -1,0 +1,11 @@
+{
+  "name": "@tanvion/network",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Network utilities, MikroTik/SNMP helpers, and protocol constants",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@tanvion/types": "0.1.0"
+  }
+}

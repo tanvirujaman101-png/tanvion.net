@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "defaultProject": "api",
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json", "{workspaceRoot}/eslint.config.js", "{workspaceRoot}/.prettierrc"]
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"],
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "serve": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "inputs": ["default", "^default", "{workspaceRoot}/jest.preset.js"]
+    },
+    "lint": {
+      "inputs": ["default", "{workspaceRoot}/eslint.config.js", "{workspaceRoot}/packages/eslint-config/base.js"]
+    },
+    "typecheck": {
+      "inputs": ["default", "^default"]
+    },
+    "nx-stylelint": {
+      "inputs": ["default", "{workspaceRoot}/.stylelintrc.json"]
+    }
+  },
+  "generators": {
+    "@nx/nest:application": {
+      "style": "ts",
+      "linter": "eslint",
+      "unitTestRunner": "jest",
+      "e2eTestRunner": "jest"
+    },
+    "@nx/next:application": {
+      "style": "css",
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    },
+    "@nx/react:library": {
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    }
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/next/plugin",
+      "options": {
+        "buildTargetName": "build",
+        "startTargetName": "start",
+        "devTargetName": "serve",
+        "testTargetName": "test"
+      }
+    },
+    {
+      "plugin": "@nx/react/plugin",
+      "options": {
+        "buildTargetName": "build",
+        "startTargetName": "start",
+        "devTargetName": "serve"
+      }
+    }
+  ],
+  "release": {
+    "version": {
+      "conventionalCommits": true,
+      "preVersionCommand": "npx nx run-many -t build"
+    }
+  }
+}

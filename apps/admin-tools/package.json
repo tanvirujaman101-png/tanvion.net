@@ -1,0 +1,21 @@
+{
+  "name": "@tanvion/admin-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Admin tools and scripts (database migrations, seeders, maintenance scripts)",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint . --ext .ts"
+  },
+  "dependencies": {
+    "@tanvion/config": "0.1.0",
+    "@tanvion/logger": "0.1.0",
+    "@tanvion/types": "0.1.0",
+    "@tanvion/validation": "0.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.4.5"
+  }
+}

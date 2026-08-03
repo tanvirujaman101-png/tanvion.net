@@ -1,0 +1,11 @@
+{
+  "name": "@tanvion/validation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Shared validation schemas (Zod) for DTOs and environment configuration",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "zod": "^3.23.8"
+  }
+}

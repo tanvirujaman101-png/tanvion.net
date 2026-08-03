@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../dist/apps/mobile",
+    "tsBuildInfoFile": "../../dist/apps/mobile/.tsbuildinfo"
+  },
+  "include": ["app/**/*.ts", "app/**/*.tsx"],
+  "exclude": ["node_modules", "dist"],
+  "references": [
+    { "path": "../../packages/types" },
+    { "path": "../../packages/sdk" },
+    { "path": "../../packages/ui" }
+  ]
+}

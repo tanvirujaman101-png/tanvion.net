@@ -1,0 +1,14 @@
+{
+  "name": "@tanvion/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Shared configuration module (NestJS ConfigModule with Zod validation)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@nestjs/common": "^10.3.8",
+    "@nestjs/config": "^3.2.2",
+    "@tanvion/validation": "0.1.0",
+    "zod": "^3.23.8"
+  }
+}

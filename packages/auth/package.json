@@ -1,0 +1,20 @@
+{
+  "name": "@tanvion/auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Shared authentication module (JWT, guards, decorators, strategies)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@nestjs/common": "^10.3.8",
+    "@nestjs/passport": "^10.0.3",
+    "@tanvion/config": "0.1.0",
+    "@tanvion/logger": "0.1.0",
+    "@tanvion/types": "0.1.0",
+    "@tanvion/validation": "0.1.0",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0",
+    "bcrypt": "^5.1.1"
+  }
+}

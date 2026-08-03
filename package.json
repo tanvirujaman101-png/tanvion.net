@@ -1,0 +1,70 @@
+{
+  "name": "tanvion-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tanvion.net — Enterprise ISP Management Platform (Fiber Digital Twin, GIS, Realtime Ops)",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "nx run-many --target=build --all",
+    "build:api": "nx build api",
+    "build:web": "nx build web",
+    "build:worker": "nx build worker",
+    "dev": "nx run-many --target=serve --projects=api,web,worker --parallel",
+    "dev:api": "nx serve api",
+    "dev:web": "nx serve web",
+    "dev:worker": "nx serve worker",
+    "test": "nx run-many --target=test --all",
+    "test:api": "nx test api",
+    "test:web": "nx test web",
+    "lint": "nx run-many --target=lint --all",
+    "lint:fix": "nx run-many --target=lint --all -- --fix",
+    "format": "nx format:write",
+    "format:check": "nx format:check",
+    "typecheck": "nx run-many --target=typecheck --all",
+    "prepare": "husky",
+    "commit": "cz",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
+    "docker:build": "docker compose -f infrastructure/docker/docker-compose.yml build",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:seed": "prisma db seed"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "@nx/eslint": "^20.0.0",
+    "@nx/eslint-plugin": "^20.0.0",
+    "@nx/jest": "^20.0.0",
+    "@nx/js": "^20.0.0",
+    "@nx/next": "^20.0.0",
+    "@nx/node": "^20.0.0",
+    "@nx/nest": "^20.0.0",
+    "@nx/react": "^20.0.0",
+    "@nx/workspace": "^20.0.0",
+    "@types/node": "^20.14.0",
+    "commitizen": "^4.3.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "eslint": "^8.57.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.7",
+    "nx": "^20.0.0",
+    "prettier": "^3.3.2",
+    "prisma": "^5.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

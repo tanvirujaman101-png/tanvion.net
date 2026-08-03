@@ -1,0 +1,44 @@
+//=============================================================
+// Tanvion.net — Prisma Schema (Phase 02 scaffold)
+// In Phase 05 this will be expanded with the full database schema
+// including all tables, indexes, and PostGIS geometry columns.
+//=============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//=============================================================
+// Placeholder models for Phase 02
+// In Phase 05 these will be replaced with the full schema
+//=============================================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  passwordHash String
+  roles     String[] // JSON array of role names
+  permissions String[] // JSON array of permissions
+  status    String   @default("active") // active, inactive, suspended
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model HealthCheck {
+  id        String   @id @default(cuid())
+  service   String
+  status    String   // ok, error
+  message   String?
+  responseTimeMs Int?
+  checkedAt DateTime @default(now())
+
+  @@map("health_checks")
+}

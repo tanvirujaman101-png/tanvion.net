@@ -1,0 +1,141 @@
+#=============================================================
+# Tanvion.net — Docker Compose (Development & Production)
+#=============================================================
+
+services:
+  #-----------------------------------------------------------
+  # PostgreSQL + PostGIS
+  #-----------------------------------------------------------
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: tanvion-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tanvion
+      POSTGRES_PASSWORD: tanvion_dev_password
+      POSTGRES_DB: tanvion
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tanvion"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tanvion-network
+
+  #-----------------------------------------------------------
+  # Redis
+  #-----------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: tanvion-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tanvion-network
+
+  #-----------------------------------------------------------
+  # API (NestJS)
+  #-----------------------------------------------------------
+  api:
+    build:
+      context: ../../apps/api
+      dockerfile: Dockerfile
+    container_name: tanvion-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://tanvion:tanvion_dev_password@postgres:5432/tanvion
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - tanvion-network
+
+  #-----------------------------------------------------------
+  # Worker (NestJS)
+  #-----------------------------------------------------------
+  worker:
+    build:
+      context: ../../apps/worker
+      dockerfile: Dockerfile
+    container_name: tanvion-worker
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://tanvion:tanvion_dev_password@postgres:5432/tanvion
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - tanvion-network
+
+  #-----------------------------------------------------------
+  # Web (Next.js)
+  #-----------------------------------------------------------
+  web:
+    build:
+      context: ../../apps/web
+      dockerfile: Dockerfile
+    container_name: tanvion-web
+    restart: unless-stopped
+    ports:
+      - "4200:4200"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://api:3000
+      NEXT_PUBLIC_WS_URL: http://api:3000
+    depends_on:
+      - api
+    networks:
+      - tanvion-network
+
+  #-----------------------------------------------------------
+  # Nginx Reverse Proxy
+  #-----------------------------------------------------------
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: tanvion-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - api
+      - web
+    networks:
+      - tanvion-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  tanvion-network:
+    driver: bridge

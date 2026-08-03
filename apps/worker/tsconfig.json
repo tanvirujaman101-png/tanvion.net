@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "outDir": "../../dist/apps/worker",
+    "tsBuildInfoFile": "../../dist/apps/worker/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["jest.config.ts", "src/**/*.spec.ts"],
+  "references": [{ "path": "./tsconfig.app.json" }]
+}

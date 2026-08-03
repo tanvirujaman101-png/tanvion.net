@@ -1,0 +1,52 @@
+#===================================
+# Dependencies / Build Output
+#===================================
+node_modules/
+dist/
+build/
+out/
+.next/
+coverage/
+.turbo/
+.cache/
+.parcel-cache/
+.storybook/
+.nx/
+
+#===================================
+# Lockfiles / Generated
+#===================================
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+*.tsbuildinfo
+prisma/migrations/**/migration_lock.toml
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/.expo/
+
+#===================================
+# Docs Assets
+#===================================
+docs/**/*.png
+docs/**/*.jpg
+docs/**/*.jpeg
+docs/**/*.gif
+docs/**/*.svg
+docs/**/*.pdf
+
+#===================================
+# Infrastructure / Docker
+#===================================
+infrastructure/docker/data/
+infrastructure/docker/nginx/logs/
+Dockerfile
+docker-compose*.yml
+
+#===================================
+# Misc
+#===================================
+*.md
+CHANGELOG.md
+LICENSE
+.env*.example

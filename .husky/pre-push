@@ -1,0 +1,5 @@
+#!/bin/sh
+# Pre-push hook: run full typecheck, lint, and tests before pushing
+npx nx run-many --target=typecheck --all
+npx nx run-many --target=lint --all
+npx nx run-many --target=test --all
